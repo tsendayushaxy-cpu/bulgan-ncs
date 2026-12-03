@@ -277,42 +277,30 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
 .rnum b small{font-size:.42em;font-weight:700;margin-left:2px}
 .rnum span{font-size:clamp(13px,1.9vh,18px);color:#7a838c;font-weight:500}
 /* finance tab */
-#horongo:not([hidden]){background:radial-gradient(120% 90% at 30% 20%,#ffffff 0%,#f1f2f4 55%,#dfe2e7 100%)!important;padding:clamp(20px,3.6vh,48px) clamp(24px,3.4vw,64px)!important;border-radius:22px;overflow:hidden;min-height:0;flex:1 1 0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
-.fs{display:flex;flex-direction:column;justify-content:space-between;flex:1 1 auto;min-height:0;gap:clamp(12px,2.4vh,30px)}
-.fs-t{font:800 clamp(34px,min(4.2vw,7.6vh),84px)/1.02 Onest,sans-serif;letter-spacing:-.035em;color:#0d0f0e;margin:0}
-.fs-card{position:relative;background:#fff;border-radius:24px;padding:clamp(16px,2.6vh,32px) clamp(20px,2vw,36px);box-shadow:0 18px 40px -18px rgba(20,30,25,.25),0 2px 6px rgba(20,30,25,.06);max-width:none;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,22px)}
-.fs-card::after{content:"";position:absolute;left:calc(50% - 15px);bottom:-14px;width:30px;height:30px;background:#fff;transform:rotate(45deg);border-radius:4px;box-shadow:6px 6px 10px -6px rgba(20,30,25,.15)}
-.fs-ch{display:flex;align-items:center;justify-content:space-between;font:600 clamp(16px,min(1.5vw,2.8vh),28px)/1.2 Onest,sans-serif;color:#0d0f0e}
-.fs-ci svg{width:clamp(22px,3vh,32px);fill:none;stroke:#0d0f0e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fs-row{display:flex;align-items:center;gap:clamp(14px,2vw,36px);flex-wrap:wrap}
-.fs-pill{display:flex;align-items:center;gap:14px;background:#eef0f2;border-radius:999px;padding:clamp(8px,1.4vh,16px) clamp(18px,2vw,36px) clamp(8px,1.4vh,16px) clamp(10px,1vw,16px);flex:1 1 auto}
-.fs-pill b{font:800 clamp(30px,min(3.6vw,6.6vh),70px)/1 Onest,sans-serif;letter-spacing:-.03em;color:#0d0f0e}
-.fs-card i.ok,.fs-side i.g{display:grid;place-items:center;border-radius:50%;flex:none}
-.fs-card i.ok{width:clamp(40px,6.4vh,64px);aspect-ratio:1;background:#16a34a}
-.fs-card i.ok svg{width:56%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.fs-side{display:flex;align-items:center;gap:12px;font-size:clamp(16px,min(1.5vw,2.8vh),28px);color:#0d0f0e}
-.fs-side b{font-weight:800}
-.fs-side i.g{width:clamp(32px,5vh,48px);aspect-ratio:1;background:#16a34a}.fs-side i.g svg{width:56%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
-.fs-step{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,18px)}
-.fs-bar{position:relative;height:clamp(64px,11vh,110px);border-radius:999px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.06)}
-.fs-fill{position:absolute;inset:0;border-radius:999px;background:linear-gradient(270deg,#03140a 0%,#0b3d20 18%,#14824a 40%,#3fcf8a 58%,#9eeec7 72%,rgba(230,240,236,.6) 86%,rgba(255,255,255,0) 100%);animation:fsFill 1.6s cubic-bezier(.2,.7,.2,1)}
-@keyframes fsFill{from{clip-path:inset(0 0 0 100% round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}
-.fs-dot{position:absolute;top:50%;width:clamp(44px,7.6vh,76px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
-.fs-dot svg{width:50%;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.fs-dot.d1{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}.fs-dot.d1 svg{stroke:#0b3d20}
-.fs-dot.d2{background:#e4e7ea}.fs-dot.d2 svg{stroke:#15803d}
-.fs-dot.d3{background:rgba(255,255,255,.22)}.fs-dot.d3 svg{stroke:#fff}
-.fs-lab{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.fs-lab div{display:flex;flex-direction:column;align-items:center;gap:2px}
-.fs-lab em{font-style:normal;font-weight:700;font-size:clamp(13px,1.9vh,18px);color:#16a34a}
-.fs-lab .l1 em{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#16a34a;color:#fff}
-.fs-lab b{font:600 clamp(16px,min(1.5vw,2.8vh),28px)/1.15 Onest,sans-serif;color:#0d0f0e}
-.fs-lab span{font:700 clamp(18px,min(1.9vw,3.4vh),36px)/1.15 Onest,sans-serif;color:#0d0f0e;letter-spacing:-.02em}
-.fs-lab .l1 span{color:#15803d;font-size:clamp(22px,min(2.4vw,4.3vh),46px)}
-
-.fs-tip{align-self:center;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border:1px solid #dfe3e6;border-radius:999px;padding:clamp(8px,1.4vh,14px) clamp(18px,1.8vw,30px);font-size:clamp(14px,min(1.2vw,2.3vh),22px);color:#0d0f0e}
-.fs-tip i{font-style:normal;font-weight:800;color:#16a34a;font-size:1.3em;line-height:1}
-@media(max-width:899px){.fs-card{max-width:none}.fs-lab b{font-size:13px}.fs-lab span{font-size:15px}}
+#horongo:not([hidden]){background:#f7f7f7!important;padding:clamp(20px,3.6vh,48px) clamp(24px,2.6vw,48px) 0!important;border-radius:18px;overflow:hidden;min-height:0;flex:1 1 0}
+.fv{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);column-gap:clamp(14px,1.6vw,28px)}
+.fv-head{grid-column:1/3;grid-row:1;align-self:start;position:relative;z-index:1}
+.fv-head h2{font:400 clamp(34px,min(4.2vw,7.4vh),84px)/1.08 Onest,sans-serif;letter-spacing:-.02em;color:#111;margin:0}
+.fv-head p{margin:clamp(10px,2vh,24px) 0 0;max-width:46ch;font-size:clamp(14px,min(1.15vw,2.2vh),20px);line-height:1.45;color:#444}
+.fv-tags{display:flex;align-items:center;gap:22px;margin-top:clamp(14px,2.6vh,32px)}
+.fv-tags span{font-size:clamp(13px,min(1.05vw,2vh),18px);font-weight:500}
+.fv-tags .dk{background:#111;color:#fff;padding:clamp(9px,1.4vh,14px) clamp(18px,1.6vw,28px);border-radius:4px}
+.fv-tags .lt{color:#111}
+.fv-c{grid-row:1;align-self:end;position:relative;border-radius:22px 22px 0 0;background:#efefef;padding:clamp(18px,3.4vh,44px) clamp(18px,1.8vw,32px);display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);overflow:hidden;animation:fvUp .9s cubic-bezier(.2,.7,.2,1) backwards}
+.fv-c b{font:400 clamp(44px,min(5.6vw,10vh),112px)/1 Onest,sans-serif;letter-spacing:-.03em;color:#4a4a4a}
+.fv-c b small{font-size:.34em;margin-left:.25em;letter-spacing:0}
+.fv-c span{font-size:clamp(13px,min(1.1vw,2.1vh),19px);line-height:1.4;color:#4a4a4a}
+.fv-c.c1{grid-column:1;height:38%;animation-delay:.05s}
+.fv-c.c2{grid-column:2;height:66%;animation-delay:.15s}
+.fv-c.c3{grid-column:3;height:100%;background:#3b6ff5;animation-delay:.25s}
+.fv-c.c3 b,.fv-c.c3 span{color:#fff;position:relative}
+.fv-c.c3 b{font-size:clamp(54px,min(6.8vw,12vh),136px)}
+.fv-ln{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.2}
+.fv-bars{position:absolute;left:clamp(12px,1.2vw,22px);right:clamp(12px,1.2vw,22px);bottom:0;height:34%;display:flex;align-items:flex-end;justify-content:space-between}
+.fv-bars i{display:block;width:clamp(3px,.32vw,6px);height:var(--h);background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;animation:fvBar 1.2s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.5s + var(--d))}
+@keyframes fvUp{from{transform:translateY(40%);opacity:0}}
+@keyframes fvBar{from{transform:scaleY(0)}}
+@media(max-width:899px){.fv{grid-template-columns:1fr;grid-template-rows:auto;row-gap:12px}.fv-head{grid-column:1}.fv-c{grid-column:1!important;grid-row:auto;height:auto!important;border-radius:18px;min-height:150px}.fv-c.c3{min-height:240px}}
 @media(min-width:900px) and (min-height:560px){#horongo:not([hidden]){display:flex;flex-direction:column}}
 #introInfo li{background:var(--lc);border-radius:12px;padding:clamp(8px,1.3vh,16px) clamp(12px,1.1vw,20px);flex:1 1 0;min-width:0}
 #introInfo li b,#introInfo li span{color:#fff!important}#introInfo li b small{color:rgba(255,255,255,.85)!important}
@@ -419,25 +407,14 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
 
 <!-- 3 -->
 <section id="horongo" role="tabpanel" hidden>
- <div class="fs">
-  <h2 class="fs-t">Санхүүжилт, хөрөнгө оруулалт</h2>
-  <div class="fs-card">
-   <div class="fs-ch"><span>Хөгжлийн банкнаас зээлэх хэмжээ</span><i class="fs-ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.9 2.8 2.1-1.2 1.9-2.8 1.9c-1.3 0-2.4-.5-3-1.4M12 6.5V8M12 16v1.5"/></svg></i></div>
-   <div class="fs-row">
-    <div class="fs-pill"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4 21h16M5 18h14M6.5 10v8M10.5 10v8M13.5 10v8M17.5 10v8"/></svg></i><b>$18.35 сая</b></div>
-    <div class="fs-side"><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15z"/></svg></i><span>Нийт өртгийн <b>50%</b></span></div>
-   </div>
-  </div>
-  <div class="fs-step">
-   <div class="fs-bar"><span class="fs-fill"></span>
-    <i class="fs-dot d2" style="left:16.67%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M3 12.5h18"/></svg></i><i class="fs-dot d1" style="left:50%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4 21h16M5 18h14M6.5 10v8M10.5 10v8M13.5 10v8M17.5 10v8"/></svg></i><i class="fs-dot d3" style="left:83.33%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></div>
-   <div class="fs-lab">
-    <div class="l2"><em>1</em><b>Компанийн хөрөнгө оруулалт</b><span>$18.35 сая · 50%</span></div>
-    <div class="l1"><em>2</em><b>Хөгжлийн банкны зээл</b><span>$18.35 сая · 50%</span></div>
-    <div class="l3"><em>3</em><b>Төслийн нийт өртөг</b><span>$36.7 сая</span></div>
-   </div>
-  </div>
-  <div class="fs-tip"><i>+</i>Зээлийн хэмжээ төслийн нийт өртгийн тал хувийг бүрдүүлнэ.</div>
+ <div class="fv">
+  <div class="fv-head"><h2>Санхүүжилт,<br>хөрөнгө оруулалт</h2>
+   <p>Төслийн нийт өртөг $36.7 сая. Үүний тал хувийг Хөгжлийн банкны зээлээр, нөгөө талыг компанийн хөрөнгө оруулалтаар санхүүжүүлнэ.</p>
+   <div class="fv-tags"><span class="dk">Зээл · 50%</span><span class="lt">Хөрөнгө оруулалт · 50%</span></div></div>
+  <div class="fv-c c1"><b>$18.35<small>сая</small></b><span>Компанийн хөрөнгө оруулалт<br>Нийт өртгийн 50%</span></div>
+  <div class="fv-c c2"><b>$36.7<small>сая</small></b><span>Төслийн нийт өртөг<br>100%</span></div>
+  <div class="fv-c c3"><svg class="fv-ln" viewBox="0 0 400 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 -20 C 80 200, -60 480, 120 900" /><path d="M15 -20 C 120 200, 0 480, 165 900" /><path d="M70 -20 C 160 200, 60 480, 210 900" /><path d="M125 -20 C 200 200, 120 480, 255 900" /><path d="M180 -20 C 240 200, 180 480, 300 900" /><path d="M235 -20 C 280 200, 240 480, 345 900" /><path d="M290 -20 C 320 200, 300 480, 390 900" /><path d="M345 -20 C 360 200, 360 480, 435 900" /><path d="M400 -20 C 400 200, 420 480, 480 900" /></svg>
+   <b>$18.35<small>сая</small></b><span>Хөгжлийн банкнаас зээлэх<br>Нийт өртгийн 50%</span><div class="fv-bars" aria-hidden="true"><i style="--h:66%;--d:0.00s"></i><i style="--h:44%;--d:0.04s"></i><i style="--h:75%;--d:0.08s"></i><i style="--h:31%;--d:0.12s"></i><i style="--h:34%;--d:0.16s"></i><i style="--h:93%;--d:0.20s"></i><i style="--h:37%;--d:0.24s"></i><i style="--h:71%;--d:0.28s"></i><i style="--h:32%;--d:0.32s"></i><i style="--h:89%;--d:0.36s"></i><i style="--h:52%;--d:0.40s"></i><i style="--h:29%;--d:0.44s"></i><i style="--h:36%;--d:0.48s"></i><i style="--h:80%;--d:0.52s"></i><i style="--h:78%;--d:0.56s"></i><i style="--h:33%;--d:0.60s"></i></div></div>
  </div>
 </section>
 
