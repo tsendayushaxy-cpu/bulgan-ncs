@@ -287,7 +287,7 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
 .fv-tags .dk{background:#111;color:#fff;padding:clamp(9px,1.4vh,14px) clamp(18px,1.6vw,28px);border-radius:4px}
 .fv-tags .lt{color:#111}
 .fv-c{grid-row:1;align-self:end;position:relative;border-radius:22px 22px 0 0;background:#e2e4e7;padding:clamp(18px,3.4vh,44px) clamp(18px,1.8vw,32px);display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);overflow:hidden;animation:fvUp .9s cubic-bezier(.2,.7,.2,1) backwards}
-.fv-c b{font:400 clamp(44px,min(5.6vw,10vh),112px)/1 Onest,sans-serif;letter-spacing:-.03em;color:#4a4a4a}
+.fv-c b{font:700 clamp(44px,min(5.6vw,10vh),112px)/1 Onest,sans-serif;letter-spacing:-.03em;color:#4a4a4a}
 .fv-c b small{font-size:.34em;margin-left:.25em;letter-spacing:0}
 .fv-c span{font-size:clamp(13px,min(1.1vw,2.1vh),19px);line-height:1.4;color:#4a4a4a}
 .fv-c.c1{grid-column:1;height:38%;animation-delay:.05s}
@@ -324,6 +324,31 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
 .pl.end i{background:rgba(255,255,255,.2)}.pl.end i svg{stroke:#fff}
 @keyframes endp{50%{box-shadow:0 10px 30px -6px rgba(22,163,74,.9)}}
 .sn em{font-weight:700}
+/* info page mosaic */
+#medeelel .bento{gap:0;border-radius:22px;overflow:hidden;background:#fbf6ef;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#medeelel .viewer{border-radius:0;min-height:0}
+#medeelel .rcol{display:grid;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,.5fr) minmax(0,.7fr);grid-template-areas:"t t" "g b" "g o" "c o";min-height:0}
+#medeelel .txtcard{grid-area:t;border-radius:0;background:#fbf6ef;padding:clamp(14px,2.2vh,28px) clamp(18px,1.8vw,32px)}
+#medeelel .txtcard .info h3{font-size:clamp(17px,min(1.75vw,3.3vh),34px)}
+#medeelel .txtcard .info .desc{font-size:clamp(12px,min(1vw,1.9vh),17px)}
+#introInfo li b{font-size:clamp(18px,min(2vw,4vh),40px)!important}
+#introInfo li{padding:clamp(6px,1vh,12px) clamp(10px,.9vw,16px)!important}
+.mt{position:relative;overflow:hidden;color:#fff;padding:clamp(12px,1.8vh,22px) clamp(14px,1.3vw,24px);display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.mt b{font:400 clamp(36px,min(4.6vw,9vh),104px)/.92 Onest,sans-serif;letter-spacing:-.04em;position:relative;z-index:1}
+.mt b small{font-size:.36em;letter-spacing:0;margin-left:.15em;font-weight:500}
+.mt .pill{position:absolute;z-index:1;border:1.5px solid rgba(255,255,255,.95);border-radius:999px;padding:3px 12px;font-size:clamp(11px,min(.85vw,1.7vh),15px);font-weight:500;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.mt .pill.tr{top:12px;right:12px}.mt .pill.tl{top:12px;left:clamp(14px,1.3vw,24px)}.mt .pill.bl{bottom:12px;left:clamp(14px,1.3vw,24px)}
+.mt.g{grid-area:g;background:linear-gradient(180deg,#2fd07a 0%,#5beb98 100%);justify-content:flex-start;padding-top:clamp(36px,5vh,56px)}
+.mt.g b{font-size:clamp(56px,min(7.4vw,14vh),170px)}
+.mt.b{grid-area:b;background:linear-gradient(160deg,#4f8ef7,#8fb8ff);padding-top:clamp(36px,5vh,52px)}
+.mt.b b{font-size:clamp(28px,min(3.2vw,6vh),68px)}
+.mt.c{grid-area:c;background:linear-gradient(160deg,#4f86f0,#8db4ff);justify-content:flex-start;padding-bottom:clamp(34px,4.6vh,48px)}
+.mt.c b{font-size:clamp(28px,min(3.4vw,6.4vh),72px)}
+.mt.o{grid-area:o;background:linear-gradient(160deg,#ee5a26,#f78a5b);justify-content:flex-start;padding-bottom:clamp(34px,4.6vh,48px)}
+.mt.o b{font-size:clamp(30px,min(3.6vw,6.8vh),78px)}
+.mt-blob{position:absolute;right:-6%;bottom:-8%;width:68%;max-width:220px;aspect-ratio:1;animation:blobF 6s ease-in-out infinite}
+@keyframes blobF{50%{transform:translateY(-6px) rotate(8deg)}}
+@media(max-width:899px){#medeelel .rcol{grid-template-rows:auto 150px 90px 120px}#medeelel .bento{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
 </style>
 </head>
@@ -344,7 +369,12 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
    </div>
  <div class="rcol">
   <div class="txtcard"><span class="eye">Төслийн тухай</span><p class="ph" id="introTxt" hidden>Энд текст орно</p><div class="info" id="introInfo"><h3>Булган аймгийн Орхон суманд байрлах 50&nbsp;МВт&#8209;ын нарны цахилгаан станцын төсөл</h3><p class="desc">Булган аймгийн төвөөс зүүн урагш 4&nbsp;км зайнд, Орхон сумын нутаг дэвсгэрт энэхүү 50&nbsp;МВт нарны цахилгаан станц баригдаж байна.</p><ul><li style="--lc:#1769ff"><b>174<small>га</small></b><span>төслийн талбай</span></li><li style="--lc:#0891b2"><b>80,964<small>ш</small></b><span>нарны хавтан</span></li><li style="--lc:#6d4aff"><b>2.7<small>км</small></b><span>агаарын шугам</span></li></ul></div></div>
-  <div class="specs"><dl><div style="--cb:#8b5cf6"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l3 11H2z"/><path d="M3.5 9.5h17M9.7 4l-1 11M14.3 4l1 11M12 15v4M8 20h8"/></svg></i><dt>50<small>МВт</small></dt><dd>Нарны станцын хүчин чадал</dd></div><div style="--cb:#84cc16"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v3"/><path d="M11.5 9l-3 4h4l-3 4"/></svg></i><dt>30<small>МВт</small> / 100<small>МВт·ц</small></dt><dd>Батарей хуримтлуурын хүчин чадал, багтаамж</dd></div><div style="--cb:#38bdf8"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l-5 20M12 2l5 20M8.6 15h6.8M9.7 10.5h4.6M5 6h14M7 6l-2 3M17 6l2 3"/></svg></i><dt>1×63<small>МВА</small></dt><dd>110/35 кВ дэд станц</dd></div><div style="--cb:#fb7c5c"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg></i><dt>2026<small>он</small> 12<small>сард</small></dt><dd>Төсөл дуусах хугацаа</dd></div></dl></div>
+  <div class="mt g"><span class="pill tr">Нарны станцын хүчин чадал</span><b>50<small>МВт</small></b></div>
+  <div class="mt b"><span class="pill tl">Батарей хуримтлуур</span><b>30<small>МВт</small><br>100<small>МВт·ц</small></b></div>
+  <div class="mt c"><b>1×63<small>МВА</small></b><span class="pill bl">110/35 кВ дэд станц</span></div>
+  <div class="mt o"><svg class="mt-blob" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="bl1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#cfe6ff"/><stop offset=".8" stop-color="#7fb4f5"/><stop offset="1" stop-color="#5b93e6"/></radialGradient><filter id="bls" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#7a2a10" flood-opacity=".35"/></filter></defs>
+<g filter="url(#bls)"><g fill="url(#bl1)"><circle cx="100" cy="58" r="42"/><circle cx="142" cy="100" r="42"/><circle cx="100" cy="142" r="42"/><circle cx="58" cy="100" r="42"/><circle cx="100" cy="100" r="40"/></g></g>
+<ellipse cx="80" cy="48" rx="18" ry="9" fill="#fff" opacity=".7"/><circle cx="100" cy="100" r="14" fill="#ffd34d"/><circle cx="96" cy="96" r="5" fill="#fff6c9"/></svg><b>2026<small>.12</small></b><span class="pill bl">Төсөл дуусах хугацаа</span></div>
  </div>
  </div>
 </section>
