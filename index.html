@@ -3511,8 +3511,8 @@ const LAY=(()=>{
  const box=document.getElementById('viewer'),cv=document.getElementById('c3d'),labs=document.getElementById('labels');
  const LOW=matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<900;
  let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,powerPreference:LOW?'low-power':'high-performance'});}catch(e){vl.textContent='Энэ төхөөрөмж 3D (WebGL) дэмжихгүй байна.';return;}
- cv.addEventListener('webglcontextlost',e=>{e.preventDefault();vl.style.display='';vl.textContent='3D түр зогслоо. Хуудсаа дахин ачаална уу.';});
- R.setPixelRatio(Math.min(devicePixelRatio||1,LOW?1.5:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.shadowMap.enabled=true;R.shadowMap.type=LOW?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();const m=document.createElement('div');m.className='vload';m.innerHTML='3D түр зогслоо.<br><button type="button" onclick="location.reload()" style="margin-top:10px;padding:8px 16px;border-radius:8px;border:0;background:#1769ff;color:#fff;font:600 14px Onest,sans-serif">Дахин ачаалах</button>';box.appendChild(m);});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,LOW?1.25:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.shadowMap.enabled=!LOW;R.shadowMap.type=LOW?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
  const S=new THREE.Scene();S.background=new THREE.Color(0xffffff);S.fog=new THREE.Fog(0xffffff,5200,10500);
  const C=new THREE.PerspectiveCamera(38,1,1,9000);
  const O=new THREE.OrbitControls(C,cv);O.enableDamping=true;O.dampingFactor=.08;O.maxPolarAngle=Math.PI*.47;O.minDistance=12;O.maxDistance=8000;O.autoRotateSpeed=.9;O.autoRotate=true;
@@ -3677,7 +3677,7 @@ const LAY=(()=>{
   S.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x5a4a35,transparent:true,opacity:.55})));}
 
  /* ---------- 110/35 kV substation (Bulgan DS model, 3DS) ---------- */
- const DS=(()=>{
+ const DS=(()=>{try{
   const b64=id=>{const t=atob(document.getElementById(id).textContent.trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer;};
   const ie=(c,o)=>M(c,Object.assign({roughness:.7,metalness:0,side:THREE.DoubleSide,envMapIntensity:.6},o||{}));
   const yu={roughness:.38,metalness:.85};
@@ -3742,7 +3742,7 @@ const LAY=(()=>{
    [-.65,0,.65].forEach(dx=>{const x=cx+dx;fl.push(CYZ(.15,.025,x,cy,wz+.02,24),CYZ(.09,.06,x,cy,wz+.06,20));por.push(CYZ(.055,.42,x,cy,wz+.3,16));
     for(let k=0;k<6;k++)por.push(CYZ(k%2?.085:.11,.014,x,cy,wz+.13+k*.06,20));trm.push(CYZ(.03,.05,x,cy,wz+.535,12),CYZ(.018,.1,x,cy,wz+.6,10));por.push(CYZ(.05,.35,x,cy,wz-.35,14));});
    pi.add(MK(plate,Io.TONOG),MK(fl,Io.GAN),MK(por,Io.SHAAZAN),MK(trm,Io.ZES));}
-  return pi;})();
+  return pi;}catch(err){console.warn('DS model',err);return new THREE.Group();}})();
  /* place: rotated 180° so the 110 kV portal faces the line (north), yard inside the NW corner box */
  const [sa,sb]=L3.sub,SX0=sa[0],SZ0=sa[1],SX1=sb[0],SZ1=sb[1];
  const DO=V(SX1+3,.82,SZ0+30);DS.rotation.y=Math.PI;DS.position.copy(DO);S.add(DS);
@@ -3857,7 +3857,7 @@ const LAY=(()=>{
  const inPoly=(x,z,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,zi]=P[i],[xj,zj]=P[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;};
  const inTown=(x,z)=>TOWN.some(t=>inPoly(x,z,t.w));
  const TC=TW([520,470]);
- {const SZ=18000,SEG=LOW?300:560,g=new THREE.PlaneGeometry(SZ,SZ,SEG,SEG);g.rotateX(-Math.PI/2);g.translate(-600,0,-2200);
+ {const SZ=18000,SEG=LOW?200:560,g=new THREE.PlaneGeometry(SZ,SZ,SEG,SEG);g.rotateX(-Math.PI/2);g.translate(-600,0,-2200);
   const pos=g.attributes.position,col=[],c=new THREE.Color(),grass=new THREE.Color('#7c9b38'),dry=new THREE.Color('#b8b264'),slope=new THREE.Color('#5a7a2a'),forest=new THREE.Color('#355322'),valley=new THREE.Color('#a3ad55'),rock=new THREE.Color('#d9d0ae'),soil=new THREE.Color('#b7a98a');
   for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,H(x,z));}
   g.computeVertexNormals();const nr=g.attributes.normal;
