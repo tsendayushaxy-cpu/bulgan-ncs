@@ -286,7 +286,7 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
 .fv-tags span{font-size:clamp(13px,min(1.05vw,2vh),18px);font-weight:500}
 .fv-tags .dk{background:#111;color:#fff;padding:clamp(9px,1.4vh,14px) clamp(18px,1.6vw,28px);border-radius:4px}
 .fv-tags .lt{color:#111}
-.fv-c{grid-row:1;align-self:end;position:relative;border-radius:22px 22px 0 0;background:#efefef;padding:clamp(18px,3.4vh,44px) clamp(18px,1.8vw,32px);display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);overflow:hidden;animation:fvUp .9s cubic-bezier(.2,.7,.2,1) backwards}
+.fv-c{grid-row:1;align-self:end;position:relative;border-radius:22px 22px 0 0;background:#e2e4e7;padding:clamp(18px,3.4vh,44px) clamp(18px,1.8vw,32px);display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);overflow:hidden;animation:fvUp .9s cubic-bezier(.2,.7,.2,1) backwards}
 .fv-c b{font:400 clamp(44px,min(5.6vw,10vh),112px)/1 Onest,sans-serif;letter-spacing:-.03em;color:#4a4a4a}
 .fv-c b small{font-size:.34em;margin-left:.25em;letter-spacing:0}
 .fv-c span{font-size:clamp(13px,min(1.1vw,2.1vh),19px);line-height:1.4;color:#4a4a4a}
@@ -295,6 +295,8 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
 .fv-c.c3{grid-column:3;height:100%;background:#3b6ff5;animation-delay:.25s}
 .fv-c.c3 b,.fv-c.c3 span{color:#fff;position:relative}
 .fv-c.c3 b{font-size:clamp(54px,min(6.8vw,12vh),136px)}
+.fv-c.hl b{font-weight:800;color:#2f5ee8;font-size:clamp(50px,min(6.2vw,11vh),124px)}
+.fv-c.hl span{color:#1f3fa6}.fv-c.hl strong{font-weight:700;font-size:1.12em}
 .fv-ln{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.2}
 .fv-bars{position:absolute;left:clamp(12px,1.2vw,22px);right:clamp(12px,1.2vw,22px);bottom:0;height:34%;display:flex;align-items:flex-end;justify-content:space-between}
 .fv-bars i{display:block;width:clamp(3px,.32vw,6px);height:var(--h);background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;animation:fvBar 1.2s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.5s + var(--d))}
@@ -412,9 +414,9 @@ section:not(#medeelel):not([hidden]){background:#fff;border-radius:12px;padding:
    <p>Төслийн нийт өртөг $36.7 сая. Үүний тал хувийг Хөгжлийн банкны зээлээр, нөгөө талыг компанийн хөрөнгө оруулалтаар санхүүжүүлнэ.</p>
    <div class="fv-tags"><span class="dk">Зээл · 50%</span><span class="lt">Хөрөнгө оруулалт · 50%</span></div></div>
   <div class="fv-c c1"><b>$18.35<small>сая</small></b><span>Компанийн хөрөнгө оруулалт<br>Нийт өртгийн 50%</span></div>
-  <div class="fv-c c2"><b>$36.7<small>сая</small></b><span>Төслийн нийт өртөг<br>100%</span></div>
+  <div class="fv-c c2 hl"><b>$18.35<small>сая</small></b><span><strong>Хөгжлийн банкнаас зээлэх</strong><br>Нийт өртгийн 50%</span></div>
   <div class="fv-c c3"><svg class="fv-ln" viewBox="0 0 400 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 -20 C 80 200, -60 480, 120 900" /><path d="M15 -20 C 120 200, 0 480, 165 900" /><path d="M70 -20 C 160 200, 60 480, 210 900" /><path d="M125 -20 C 200 200, 120 480, 255 900" /><path d="M180 -20 C 240 200, 180 480, 300 900" /><path d="M235 -20 C 280 200, 240 480, 345 900" /><path d="M290 -20 C 320 200, 300 480, 390 900" /><path d="M345 -20 C 360 200, 360 480, 435 900" /><path d="M400 -20 C 400 200, 420 480, 480 900" /></svg>
-   <b>$18.35<small>сая</small></b><span>Хөгжлийн банкнаас зээлэх<br>Нийт өртгийн 50%</span><div class="fv-bars" aria-hidden="true"><i style="--h:66%;--d:0.00s"></i><i style="--h:44%;--d:0.04s"></i><i style="--h:75%;--d:0.08s"></i><i style="--h:31%;--d:0.12s"></i><i style="--h:34%;--d:0.16s"></i><i style="--h:93%;--d:0.20s"></i><i style="--h:37%;--d:0.24s"></i><i style="--h:71%;--d:0.28s"></i><i style="--h:32%;--d:0.32s"></i><i style="--h:89%;--d:0.36s"></i><i style="--h:52%;--d:0.40s"></i><i style="--h:29%;--d:0.44s"></i><i style="--h:36%;--d:0.48s"></i><i style="--h:80%;--d:0.52s"></i><i style="--h:78%;--d:0.56s"></i><i style="--h:33%;--d:0.60s"></i></div></div>
+   <b>$36.7<small>сая</small></b><span>Төслийн нийт өртөг<br>100%</span><div class="fv-bars" aria-hidden="true"><i style="--h:66%;--d:0.00s"></i><i style="--h:44%;--d:0.04s"></i><i style="--h:75%;--d:0.08s"></i><i style="--h:31%;--d:0.12s"></i><i style="--h:34%;--d:0.16s"></i><i style="--h:93%;--d:0.20s"></i><i style="--h:37%;--d:0.24s"></i><i style="--h:71%;--d:0.28s"></i><i style="--h:32%;--d:0.32s"></i><i style="--h:89%;--d:0.36s"></i><i style="--h:52%;--d:0.40s"></i><i style="--h:29%;--d:0.44s"></i><i style="--h:36%;--d:0.48s"></i><i style="--h:80%;--d:0.52s"></i><i style="--h:78%;--d:0.56s"></i><i style="--h:33%;--d:0.60s"></i></div></div>
  </div>
 </section>
 
