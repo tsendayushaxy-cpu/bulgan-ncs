@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
+<script>try{if((matchMedia("(pointer:coarse)").matches||Math.min(screen.width,screen.height)<900)&&!/[?&]full\b/.test(location.search))location.replace("mobile.html"+location.hash);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Булган 50 МВт НЦС — танилцуулга</title>
@@ -3742,7 +3743,10 @@ const LAY=(()=>{
    [-.65,0,.65].forEach(dx=>{const x=cx+dx;fl.push(CYZ(.15,.025,x,cy,wz+.02,24),CYZ(.09,.06,x,cy,wz+.06,20));por.push(CYZ(.055,.42,x,cy,wz+.3,16));
     for(let k=0;k<6;k++)por.push(CYZ(k%2?.085:.11,.014,x,cy,wz+.13+k*.06,20));trm.push(CYZ(.03,.05,x,cy,wz+.535,12),CYZ(.018,.1,x,cy,wz+.6,10));por.push(CYZ(.05,.35,x,cy,wz-.35,14));});
    pi.add(MK(plate,Io.TONOG),MK(fl,Io.GAN),MK(por,Io.SHAAZAN),MK(trm,Io.ZES));}
-  return pi;}catch(err){console.warn('DS model',err);return new THREE.Group();}})();
+  return pi;}catch(err){console.warn('DS model',err);const g=new THREE.Group(),bx=(w,hh,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),M(c,{roughness:.8}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);};
+   bx(135,.1,105,0xc9c4b8,67.5,.05,-52.5);bx(33,5,22,0xeeeeea,96.5,2.5,-93);bx(33.6,.5,22.6,0x2f5d8a,96.5,5.2,-93);bx(10,5.4,7.5,0x7f8c8d,108,2.7,-65);
+   for(let r=0;r<3;r++)for(let k=0;k<7;k++)bx(6.1,2.9,2.5,0xf2f2ee,20+r*10,1.45,-32-k*6);for(const x of [94.5,103.5,112.5])bx(.5,11.3,.5,0xaeb4ba,x,5.7,30);bx(18.5,.5,.5,0xaeb4ba,103.5,11.1,30);
+   return g;}})();
  /* place: rotated 180° so the 110 kV portal faces the line (north), yard inside the NW corner box */
  const [sa,sb]=L3.sub,SX0=sa[0],SZ0=sa[1],SX1=sb[0],SZ1=sb[1];
  const DO=V(SX1+3,.82,SZ0+30);DS.rotation.y=Math.PI;DS.position.copy(DO);S.add(DS);
