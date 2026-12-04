@@ -354,7 +354,7 @@ html,body{background:var(--tc,#d3e0fd)!important;transition:background .25s}.tab
 .gpulse{transform-box:fill-box;transform-origin:center;animation:gpl 1.8s ease-out infinite}@keyframes gpl{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
 .gsite{animation:gst 1.8s ease-in-out infinite alternate}@keyframes gst{from{stroke-opacity:1;stroke-width:3}to{stroke-opacity:.35;stroke-width:7}}
 @media(max-width:860px){.gg{grid-template-columns:1fr}.gst.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.gmap{min-height:220px}}
-#introInfo h3{margin-top:0!important}#introInfo{justify-content:flex-start!important}#introInfo ul{margin-top:auto}#medeelel .ttl{font-size:clamp(13px,min(1.75vw,4.4vh),36px)!important}.gbag{display:inline-block;border:2px solid #1769ff;background:#eaf1ff;color:#0f3fa8;font-weight:700;border-radius:8px;padding:1px 8px;margin:2px 0;line-height:1.3}.gnote+.gnote{margin-top:clamp(4px,1vh,12px)}.vleft{flex-direction:column;align-items:flex-start;gap:8px}.vleft .flowcap{margin:0;flex:none;width:min(300px,46vw);background:rgba(255,255,255,.94);border-radius:12px;padding:9px 12px;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);backdrop-filter:blur(4px);display:block}.vleft .flowcap[hidden]{display:none}.vleft .flowcap ol{display:block;padding:0;list-style:none;font-size:clamp(12px,1.6vh,15px)}.vleft .flowcap li{display:none}.vleft .flowcap li.on{display:block}.vleft .flowcap li strong{display:flex;align-items:center;gap:7px;color:#0f9d3a!important;font-weight:700}.vleft .flowcap li strong em{font-style:normal;font-size:.78em;background:#22c55e;color:#fff;border-radius:6px;padding:1px 6px}.vleft .flowcap li span{display:block;margin-top:3px;color:#3c4752;line-height:1.35}</style>
+#introInfo h3{margin-top:0!important}#introInfo{justify-content:flex-start!important}#introInfo ul{margin-top:auto}#medeelel .ttl{font-size:clamp(13px,min(1.75vw,4.4vh),36px)!important}.gbag{display:inline-block;border:2px solid #1769ff;background:#eaf1ff;color:#0f3fa8;font-weight:700;border-radius:8px;padding:1px 8px;margin:2px 0;line-height:1.3}.gnote+.gnote{margin-top:clamp(4px,1vh,12px)}.vleft{flex-direction:column;align-items:flex-start;gap:8px}.vleft .flowcap{margin:0;flex:none;width:min(300px,46vw);background:rgba(255,255,255,.94);border-radius:12px;padding:9px 12px;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);backdrop-filter:blur(4px);display:block}.vleft .flowcap[hidden]{display:none}.vleft .flowcap ol{display:block;padding:0;list-style:none;font-size:clamp(12px,1.6vh,15px)}.vleft .flowcap li{display:none}.vleft .flowcap li.on{display:block}.vleft .flowcap li strong{display:flex;align-items:center;gap:7px;color:#0a7d32!important;font-weight:700}.vleft .flowcap li strong em{font-style:normal;font-size:.78em;background:#15803d;color:#fff;border-radius:6px;padding:1px 6px}.vleft .flowcap li span{display:block;margin-top:3px;color:#3c4752;line-height:1.35}</style>
 </head>
 <body>
 
@@ -3982,36 +3982,44 @@ const LAY=(()=>{
   ['Удирдлагын байр · 35 кВ','35 кВ-ын хуваарилах байгууламж энергийг батарей болон трансформатор руу хуваарилна.'],
   ['Батарей хуримтлуур','30 МВт / 100 МВт·ц батарей илүүдэл энергийг хадгалж, оргил цагт сүлжээнд өгнө.'],
   ['110/35 кВ дэд станц','63 МВА трансформатор хүчдэлийг 110 кВ болгоно.'],
-  ['110 кВ агаарын шугам','2.7 км шугамаар Булган 110 кВ дэд станц, нэгдсэн сүлжээнд нийлүүлнэ.']];
+  ['110 кВ агаарын шугам','2.7 км агаарын шугамаар Булган аймгийн 110 кВ дэд станц руу дамжуулна.'],
+  ['Булган 110 кВ дэд станц','Шугамаар ирсэн цахилгаан эрчим хүчийг Булганы 110 кВ дэд станц хүлээн авна.'],
+  ['Төвийн бүсийн эрчим хүчний систем','Булган дэд станцаас Төвийн бүсийн нэгдсэн сүлжээгээр дамжин хэрэглэгчдэд хүрнэ.']];
  const cap=document.createElement('div');cap.className='flowcap';cap.hidden=true;
  cap.innerHTML='<ol>'+STEPS3.map((s,i)=>`<li><strong><em>${i+1}/${STEPS3.length}</em>${s[0]}</strong><span>${s[1]}</span></li>`).join('')+'</ol>';const TXP=document.getElementById('introTxt');
  let demo=null;
  function buildDemo(){const g=new THREE.Group(),segs=[];S.add(g);
   const tube=(pts,r,col,from,to)=>{const cv=poly3(pts),len=cv.getLength(),geo=new THREE.TubeGeometry(cv,Math.max(8,Math.ceil(len/(r*3))),r,8,false),m=new THREE.Mesh(geo,flowM(col));
    geo.setDrawRange(0,0);m.frustumCulled=false;g.add(m);const s={cv,geo,m,from,to,n:geo.index.count,r,dots:[]};
-   const nd=Math.min(14,Math.max(3,Math.round(len/(r*40))));for(let i=0;i<nd;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(r*2.2,10,8),flowM(0xd4ffd8));d.visible=false;g.add(d);s.dots.push(d);}
+   const nd=Math.min(14,Math.max(3,Math.round(len/(r*40))));for(let i=0;i<nd;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(r*2.2,10,8),flowM(0x8ef0ad));d.visible=false;g.add(d);s.dots.push(d);}
    segs.push(s);};
   const sunRays=[],Yv=V(0,1,0);PPTS.forEach((p,i)=>{const cyl=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,RL,10,1,true),flowM(0xffd21a));cyl.add(new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,RL,12,1,true),flowM(0xffe36b,1)));cyl.quaternion.setFromUnitVectors(Yv,RDIR);g.add(cyl);
    const cone=new THREE.Mesh(new THREE.ConeGeometry(1.3,4,16),flowM(0xffc400));cone.quaternion.setFromUnitVectors(Yv,RDIR.clone().negate());cone.position.copy(p).addScaledVector(RDIR,2.2);cone.visible=false;g.add(cone);
    const dots=[0,1,2].map(()=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.75,10,8),flowM(0xffea4d));d.visible=false;g.add(d);return d;});
    cyl.visible=false;sunRays.push({p,cyl,cone,dots});});
-  PPTS.forEach((p,i)=>tube([p,V(p.x,1.6,p.z),V(p.x,1.6,CBP.z),V(CBP.x,1.35,CBP.z)],.3,0x2bff5c,4.2+i*.06,6.4));
-  tube([V(CBP.x,1.35,CBP.z),V(CBP.x+4,.6,CBP.z),V(I3[0]-6,.6,I3[1]),V(I3[0]-6,1.4,I3[1])],.4,0x2bff5c,6.6,8.4);
+  PPTS.forEach((p,i)=>tube([p,V(p.x,1.6,p.z),V(p.x,1.6,CBP.z),V(CBP.x,1.35,CBP.z)],.3,0x0fb544,4.2+i*.06,6.4));
+  tube([V(CBP.x,1.35,CBP.z),V(CBP.x+4,.6,CBP.z),V(I3[0]-6,.6,I3[1]),V(I3[0]-6,1.4,I3[1])],.4,0x0fb544,6.6,8.4);
   const bE=DO.x-79.8,yS=I3[1]+6;
-  tube([V(I3[0],1.4,I3[1]+1.3),V(I3[0],.9,yS),V(DO.x+6,.9,yS),V(DO.x+6,.9,CBZ),V(bE+1,.9,CBZ),V(bE-2,2.6,CBZ)],.9,0x2bff5c,9.2,11.2);
-  tube([V(bE-4,2.6,DO.z+84),V(bE-4,.9,DO.z+79),V(BX,.9,DO.z+79),V(BX,1.8,DO.z+74),V(BX,2.2,BZ)],.75,0x2bff5c,12.9,14.6);
-  tube([V(DO.x-108,3.55,DO.z+81.6),V(DO.x-108,3.6,DO.z+78),V(TX,3.4,TZ+5),V(TX,3.2,TZ)],.7,0x2bff5c,14.9,16.5);
-  const glowB=new THREE.Mesh(new THREE.BoxGeometry(23,4.2,49),flowM(0x2bff5c,1));glowB.position.set(BX,2.3,BZ);glowB.material.opacity=0;g.add(glowB);
-  let lineCv=null;(window.LINEPH||[]).forEach((ph,k)=>{const pts=[V(TX-4,4,TZ)].concat(ph);tube(pts,.5,0x00e03c,16.8,24.2);const s=segs[segs.length-1];const hg=new THREE.TubeGeometry(s.cv,s.geo.parameters.tubularSegments,1.15,8,false);hg.setDrawRange(0,0);const hm=new THREE.Mesh(hg,flowM(0x16e04a,1));hm.material.opacity=.22;hm.frustumCulled=false;g.add(hm);s.hg=hg;s.hn=hg.index.count;if(k===1)lineCv=s.cv;});
-  if(!window.LINEPH){tube([V(TX-4,4,TZ),V(GX,11.1,GZ)].concat(tops.map(t=>t.clone()),[V(END.x,3,END.z)]),1.7,0x2bff5c,16.8,24.2);}
-  return {g,segs,sunRays,glowB,lineCv,t0:performance.now(),rot:O.autoRotate};}
- const STAGE=[[0,0,[V(0,0,0),V(.8,.62,-.15),250],2600],[4,1,null],[6.2,2,[null,V(-.7,.5,1),48],1600],[8.6,3,[null,V(-.3,.85,1),430],2200],[11.0,4,[V(CBX,0,CBZ),V(.6,.65,1),150],1500],[12.8,5,[V(BX,0,BZ+6),V(.35,.8,1),135],1400],[14.7,6,[V(TX,0,TZ),V(-.55,.6,1),115],1300],[16.6,7,[V(TX,0,TZ),V(1,.36,.45),230],1200],[24.8,8,[V((I3[0]+END.x)/2+150,0,(I3[1]+END.z)/2+250),V(.25,1,.55),3400],3500]];
- function fly(t,d,r,ms){const to=d.clone().normalize().multiplyScalar(r).add(t);anim={a:C.position.clone(),b:to,ta:O.target.clone(),tb:t.clone(),t0:performance.now(),dur:ms};}
+  tube([V(I3[0],1.4,I3[1]+1.3),V(I3[0],.9,yS),V(DO.x+6,.9,yS),V(DO.x+6,.9,CBZ),V(bE+1,.9,CBZ),V(bE-2,2.6,CBZ)],.9,0x0fb544,9.2,11.2);
+  tube([V(bE-4,2.6,DO.z+84),V(bE-4,.9,DO.z+79),V(BX,.9,DO.z+79),V(BX,1.8,DO.z+74),V(BX,2.2,BZ)],.75,0x0fb544,12.9,14.6);
+  tube([V(DO.x-108,3.55,DO.z+81.6),V(DO.x-108,3.6,DO.z+78),V(TX,3.4,TZ+5),V(TX,3.2,TZ)],.7,0x0fb544,14.9,16.5);
+  const glowB=new THREE.Mesh(new THREE.BoxGeometry(23,4.2,49),flowM(0x0fb544,1));glowB.position.set(BX,2.3,BZ);glowB.material.opacity=0;g.add(glowB);
+  let lineCv=null;(window.LINEPH||[]).forEach((ph,k)=>{const pts=[V(TX-4,4,TZ)].concat(ph);tube(pts,.5,0x0a9a37,16.8,24.2);const s=segs[segs.length-1];const hg=new THREE.TubeGeometry(s.cv,s.geo.parameters.tubularSegments,1.15,8,false);hg.setDrawRange(0,0);const hm=new THREE.Mesh(hg,flowM(0x12b84a,1));hm.material.opacity=.26;hm.frustumCulled=false;g.add(hm);s.hg=hg;s.hn=hg.index.count;if(k===1)lineCv=s.cv;});
+  if(!window.LINEPH){tube([V(TX-4,4,TZ),V(GX,11.1,GZ)].concat(tops.map(t=>t.clone()),[V(END.x,3,END.z)]),1.7,0x0fb544,16.8,24.2);}
+  const hy=(x,z)=>{try{return H(x,z);}catch(e){return 0;}},E0=V(END.x,hy(END.x,END.z),END.z),dv=(()=>{const L=window.LINEPH&&window.LINEPH[1];if(L&&L.length>12){const a=L[L.length-12],b=L[L.length-1];return V(b.x-a.x,0,b.z-a.z).normalize();}return V(END.x-TX,0,END.z-TZ).normalize();})();
+  const ring=new THREE.Mesh(new THREE.RingGeometry(10,14,48),flowM(0x0fb544,1));ring.rotation.x=-Math.PI/2;ring.position.copy(E0).add(V(0,1.2,0));ring.visible=false;g.add(ring);
+  const col=new THREE.Mesh(new THREE.CylinderGeometry(4,7,60,24,1,true),flowM(0x0fb544,1));col.position.copy(E0).add(V(0,30,0));col.visible=false;g.add(col);
+  [-.55,-.18,.2,.6].forEach((a,k)=>{const ca=Math.cos(a),sa=Math.sin(a),d=V(dv.x*ca-dv.z*sa,0,dv.x*sa+dv.z*ca),n=V(-d.z,0,d.x),pts=[];
+   const L=1700+k*350;for(let j=0;j<=36;j++){const s=L*j/36,w=Math.sin(j*.55+k)*28*(j/36),x=E0.x+d.x*s+n.x*w,z=E0.z+d.z*s+n.z*w;pts.push(V(x,hy(x,z)+7,z));}
+   tube(pts,4,0x0fb544,27.6+k*.35,33+k*.35);});
+  return {g,segs,sunRays,glowB,lineCv,ring,col,t0:performance.now(),rot:O.autoRotate};}
+ const STAGE=[[0,0,[V(0,0,0),V(.8,.62,-.15),250],2600],[4,1,null],[6.2,2,[null,V(-.7,.5,1),48],1600],[8.6,3,[null,V(-.3,.85,1),430],2200],[11.0,4,[V(CBX,0,CBZ),V(.6,.65,1),150],1500],[12.8,5,[V(BX,0,BZ+6),V(.35,.8,1),135],1400],[14.7,6,[V(TX,0,TZ),V(-.55,.6,1),115],1300],[16.6,7,[V(TX,0,TZ),V(1,.36,.45),230],1200],[24.6,8,[V(END.x,0,END.z),V(.8,.55,.5),260],1600],[27.3,9,[V(END.x,0,END.z),V(.35,1,.45),2500],3400]];
+ function fly(t,d,r,ms){const to=d.clone().normalize().multiplyScalar(r).add(t);anim={a:C.position.clone(),b:to,ta:O.target.clone(),tb:t.clone(),t0:performance.now(),dur:ms*1.5};}
  function startDemo(){if(demo)stopDemo();HOVR=12.3;daylight();demo=buildDemo();demo.stage=-1;O.autoRotate=false;cap.hidden=false;TXP.hidden=true;labs.style.visibility='hidden';
   document.querySelectorAll('#vbtns button:not([data-v=spin]),.nums.row .num').forEach(x=>x.setAttribute('aria-pressed','false'));flowB.setAttribute('aria-pressed','true');}
  function stopDemo(){if(!demo)return;S.remove(demo.g);demo.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});
   O.autoRotate=demo.rot;demo=null;HOVR=null;T0=performance.now()-DAYMS*.52;glass.emissiveIntensity=0;cap.hidden=true;TXP.hidden=true;document.getElementById('introInfo').hidden=false;labs.style.visibility='';flowB.setAttribute('aria-pressed','false');}
- function demoTick(){const t=(performance.now()-demo.t0)/1000;
+ function demoTick(){const t=(performance.now()-demo.t0)/1000/1.75;
   let st=0;STAGE.forEach((s,i)=>{if(t>=s[0])st=i;});
   if(st!==demo.stage){demo.stage=st;const s=STAGE[st];[...cap.querySelectorAll('li')].forEach((li,i)=>{li.classList.toggle('on',i===Math.min(s[1],STEPS3.length-1));li.classList.toggle('done',i<s[1]);});
    if(s[2]){const pc=PPTS[0]||V(I3[0],0,I3[1]);const tgt=s[2][0]||(st===2?CBP.clone().setY(1):st===3?V((I3[0]+TX)/2,0,(I3[1]+TZ)/2):st===6?V((I3[0]+END.x)/2+150,0,(I3[1]+END.z)/2+250):V((GX+END.x)/2,0,(GZ+END.z)/2));
@@ -4026,7 +4034,8 @@ const LAY=(()=>{
   {const b=demo.glowB,on=t>=13.6;b.visible=on;if(on)b.material.opacity=Math.min(1,(t-13.6)/1.2)*(.16+.1*Math.sin(t*5));}
   if(demo.stage===7&&!anim&&demo.lineCv){const f=Math.min(1,Math.max(0,(t-16.8)/(24.2-16.8))),q=demo.lineCv.getPointAt(Math.min(.999,f)),off=V(1,.36,.45).normalize().multiplyScalar(230);
    O.target.lerp(q,.08);C.position.lerp(q.clone().add(off),.08);}
-  if(t>30){demo.t0=performance.now();demo.stage=-1;}}
+  {const on=t>=24.2,k=Math.min(1,Math.max(0,(t-24.2)/1));demo.ring.visible=demo.col.visible=on;if(on){const pu=(t*1.2)%1;demo.ring.scale.setScalar(1+pu*2.2);demo.ring.material.opacity=k*(1-pu)*.9;demo.col.material.opacity=k*(.22+.1*Math.sin(t*5));}}
+  if(t>37){demo.t0=performance.now();demo.stage=-1;}}
  const vL=document.createElement('div');vL.className='vbtns vleft';vL.innerHTML='<button type="button" id="flowB" aria-pressed="false">⚡ Ажиллах зарчим</button>';box.appendChild(vL);
  vL.appendChild(cap);const flowB=vL.querySelector('#flowB');flowB.onclick=()=>{if(demo)stopDemo();else startDemo();};
 
